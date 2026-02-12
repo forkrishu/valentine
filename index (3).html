@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>♥ Y2K Valentine Shrine ♥</title>
+  <meta name="description" content="A Y2K retro Valentine website made with love." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{
+      --hotpink:#ff2fb3;
+      --bubblegum:#ff7ad9;
+      --lav:#b79cff;
+      --aqua:#00f0ff;
+      --lime:#a8ff2a;
+      --ink:#12081f;
+      --card:#12081fbb;
+      --grid:#ffffff14;
+      --chrome1:#f8f8ff;
+      --chrome2:#ffd1f1;
+      --chrome3:#89f7ff;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+    }
+
+    html,body{height:100%;}
+    body{
+      margin:0;
+      color:#fff;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 700px at 20% 10%, #ff7ad92a 0%, transparent 55%),
+        radial-gradient(900px 650px at 80% 15%, #00f0ff26 0%, transparent 55%),
+        radial-gradient(1000px 900px at 50% 110%, #b79cff26 0%, transparent 60%),
+        linear-gradient(180deg, #090012 0%, #10001f 45%, #070012 100%);
+      overflow-x:hidden;
+    }
+
+    /* Y2K grid overlay */
+    .grid-overlay{
+      pointer-events:none;
+      position:fixed; inset:0;
+      background:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: radial-gradient(circle at 50% 20%, #000 0 48%, transparent 78%);
+      opacity:.7;
+      z-index:0;
+    }
+
+    /* Sparkle noise (subtle) */
+    .noise{
+      pointer-events:none;
+      position:fixed; inset:0;
+      opacity:.08;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+      z-index:0;
+      mix-blend-mode: overlay;
+    }
+
+    /* Chrome text */
+    .chrome{
+      background: linear-gradient(180deg, var(--chrome1) 0%, var(--chrome2) 35%, var(--chrome3) 70%, var(--chrome1) 100%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      text-shadow:
+        0 1px 0 rgba(255,255,255,.22),
+        0 14px 50px rgba(255,47,179,.25);
+    }
+
+    /* Bubble button */
+    .btn-y2k{
+      position:relative;
+      border-radius: 999px;
+      padding: 12px 16px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.06)),
+        linear-gradient(135deg, rgba(255,47,179,.95), rgba(0,240,255,.85));
+      box-shadow:
+        0 14px 40px rgba(255,47,179,.22),
+        0 10px 24px rgba(0,240,255,.10),
+        inset 0 1px 0 rgba(255,255,255,.25);
+      border:1px solid rgba(255,255,255,.18);
+      backdrop-filter: blur(10px);
+      transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+      user-select:none;
+    }
+    .btn-y2k:hover{ transform: translateY(-1px) scale(1.01); filter:saturate(1.05); }
+    .btn-y2k:active{ transform: translateY(1px) scale(.99); }
+    .btn-y2k .shine{
+      content:"";
+      position:absolute; inset:0;
+      border-radius:999px;
+      background: linear-gradient(120deg, transparent 0 35%, rgba(255,255,255,.35) 45%, transparent 55% 100%);
+      transform: translateX(-55%);
+      opacity:.7;
+      pointer-events:none;
+    }
+    .btn-y2k:hover .shine{ animation: shine 1.1s ease forwards; }
+    @keyframes shine{
+      0%{ transform: translateX(-60%); }
+      100%{ transform: translateX(60%); }
+    }
+
+    /* Glass panels */
+    .panel{
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      border-radius: 22px;
+      position:relative;
+      overflow:hidden;
+    }
+    .panel:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(500px 160px at 18% 0%, rgba(255,255,255,.25), transparent 60%),
+                  radial-gradient(500px 160px at 85% 10%, rgba(0,240,255,.20), transparent 60%);
+      opacity:.6;
+      pointer-events:none;
+    }
+    .panel-inner{ position:relative; z-index:1; }
+
+    /* Y2K pill badge */
+    .badge{
+      border:1px solid rgba(255,255,255,.18);
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.30);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      letter-spacing:.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.88);
+      display:inline-flex;
+      gap:.45rem;
+      align-items:center;
+    }
+
+    /* Floating hearts */
+    .heart{
+      position:fixed;
+      left: var(--x);
+      bottom:-40px;
+      font-size: var(--s);
+      opacity:.85;
+      filter: drop-shadow(0 10px 12px rgba(255,47,179,.25));
+      animation: floatUp var(--d) linear forwards;
+      z-index: 1;
+      pointer-events:none;
+    }
+    @keyframes floatUp{
+      0%{ transform: translateY(0) translateX(0) rotate(0deg); opacity:0; }
+      10%{ opacity:.95; }
+      100%{ transform: translateY(-115vh) translateX(var(--drift)) rotate(35deg); opacity:0; }
+    }
+
+    /* Cursor sparkles */
+    .sparkle{
+      position:fixed;
+      width:10px; height:10px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #fff 0 25%, rgba(255,255,255,.0) 60%),
+                  radial-gradient(circle at 70% 60%, rgba(255,47,179,.95) 0 35%, rgba(255,47,179,0) 70%),
+                  radial-gradient(circle at 40% 75%, rgba(0,240,255,.95) 0 35%, rgba(0,240,255,0) 70%);
+      box-shadow: 0 0 18px rgba(255,255,255,.35), 0 0 26px rgba(255,47,179,.18);
+      transform: translate(-50%,-50%);
+      pointer-events:none;
+      animation: sparkleOut .7s ease-out forwards;
+      z-index: 50;
+    }
+    @keyframes sparkleOut{
+      0%{ opacity:0; transform: translate(-50%,-50%) scale(.6); }
+      15%{ opacity:1; }
+      100%{ opacity:0; transform: translate(-50%,-50%) scale(1.7); }
+    }
+
+    /* Y2K marquee */
+    .marquee{
+      position:relative;
+      overflow:hidden;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: linear-gradient(90deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+      box-shadow: 0 16px 46px rgba(0,0,0,.30);
+    }
+    .marquee-track{
+      display:flex;
+      gap:20px;
+      width:max-content;
+      padding:10px 14px;
+      animation: marquee 18s linear infinite;
+      will-change: transform;
+    }
+    @keyframes marquee{
+      0%{ transform: translateX(0); }
+      100%{ transform: translateX(-50%); }
+    }
+
+    /* Retro inputs */
+    .input{
+      width:100%;
+      border-radius: 14px;
+      padding: 12px 12px;
+      background: rgba(0,0,0,.25);
+      border:1px solid rgba(255,255,255,.14);
+      outline:none;
+      color:#fff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .input:focus{
+      border-color: rgba(0,240,255,.55);
+      box-shadow: 0 0 0 3px rgba(0,240,255,.18), inset 0 1px 0 rgba(255,255,255,.10);
+    }
+
+    /* Modal */
+    .modal-backdrop{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(10px);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:100;
+      padding: 18px;
+    }
+    .modal-backdrop.show{ display:flex; }
+    .modal{
+      width:min(720px, 100%);
+      border-radius: 22px;
+      border:1px solid rgba(255,255,255,.16);
+      background:
+        radial-gradient(900px 220px at 20% 0%, rgba(255,255,255,.16), transparent 62%),
+        linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      box-shadow: 0 26px 90px rgba(0,0,0,.55);
+      position:relative;
+      overflow:hidden;
+    }
+    .modal:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(600px 200px at 80% 0%, rgba(255,47,179,.22), transparent 60%),
+        radial-gradient(600px 200px at 20% 100%, rgba(0,240,255,.18), transparent 60%);
+      opacity:.9;
+      pointer-events:none;
+    }
+    .modal > div{ position:relative; z-index:1; }
+
+    /* Small hover cards */
+    .mini-card{
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.14);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+      box-shadow: 0 18px 60px rgba(0,0,0,.40);
+      backdrop-filter: blur(12px);
+      transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+    .mini-card:hover{
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,.24);
+      box-shadow: 0 22px 70px rgba(0,0,0,.45);
+    }
+
+    /* Selection */
+    ::selection{ background: rgba(255,47,179,.35); color:#fff; }
+
+    /* Reduce motion */
+    @media (prefers-reduced-motion: reduce){
+      .marquee-track{ animation:none; }
+      .heart{ animation:none; display:none; }
+      .sparkle{ display:none; }
+      .btn-y2k:hover .shine{ animation:none; }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="grid-overlay"></div>
+  <div class="noise"></div>
+
+  <!-- Floating hearts container (generated by JS) -->
+  <div id="hearts-layer" aria-hidden="true"></div>
+
+  <!-- Top bar -->
+  <header class="relative z-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-5">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="badge">
+            <span class="inline-block w-2 h-2 rounded-full" style="background:linear-gradient(135deg,var(--hotpink),var(--aqua)); box-shadow:0 0 18px rgba(255,47,179,.35)"></span>
+            For Krishu
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="musicBtn" class="btn-y2k text-sm font-semibold whitespace-nowrap">
+            <span class="shine"></span>
+            <span id="musicLabel">Play Love Mix</span>
+          </button>
+          <button id="openNote" class="btn-y2k text-sm font-semibold whitespace-nowrap">
+            <span class="shine"></span>
+            Open Secret Note
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main class="relative z-10">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-10">
+      <div class="panel">
+        <div class="panel-inner p-5 sm:p-8">
+          <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            <div class="lg:col-span-7">
+              <div class="flex flex-wrap items-center gap-2 mb-4">
+                <span class="badge">♥ for <span id="gfNameBadge" class="font-semibold tracking-wide">my favorite human</span></span>
+                <span class="badge">est. <span id="estYear">2002</span> vibes</span>
+                <span class="badge">sparkle mode: <span class="font-semibold">ON</span></span>
+              </div>
+
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.05]">
+                <span class="chrome">Happy Valentine</span><br />
+                <span class="text-white"> my</span>
+                <span class="chrome"> dream</span>
+              </h1>
+
+              <p class="mt-4 text-white/85 text-base sm:text-lg leading-relaxed">
+                This is your tiny corner of the internet: glitter, chrome, bubblegum, and a whole lot of <span class="text-white font-semibold">us</span>.
+                Tap the buttons, sign the guestbook, and click the stickers.
+              </p>
+
+              <div class="mt-6 flex flex-col sm:flex-row gap-3 sm:items-center">
+                <button id="confettiHearts" class="btn-y2k font-semibold">
+                  <span class="shine"></span>
+                  Shower of Hearts
+                </button>
+
+                <button id="setName" class="btn-y2k font-semibold">
+                  <span class="shine"></span>
+                  Personalize Her Name
+                </button>
+
+                <div class="sm:ml-auto mini-card px-4 py-3">
+                  <div class="text-xs uppercase tracking-[.18em] text-white/70">Countdown</div>
+                  <div id="countdown" class="mt-1 text-lg sm:text-xl font-extrabold chrome"></div>
+                  <div class="text-xs text-white/65 mt-1">to Valentine’s Day</div>
+                </div>
+              </div>
+
+              <div class="mt-6 marquee">
+                <div class="marquee-track text-sm text-white/90">
+                  <span>♥ you + me = 4ever</span>
+                  <span>★</span>
+                  <span>hot pink + chrome</span>
+                  <span>★</span>
+                  <span>kiss.exe loading…</span>
+                  <span>★</span>
+                  <span>made with maximum feelings</span>
+                  <span>★</span>
+                  <span>be my valentine?</span>
+                  <span>★</span>
+                  <span>♥ you + me = 4ever</span>
+                  <span>★</span>
+                  <span>hot pink + chrome</span>
+                  <span>★</span>
+                  <span>kiss.exe loading…</span>
+                  <span>★</span>
+                  <span>made with maximum feelings</span>
+                  <span>★</span>
+                  <span>be my valentine?</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                <button class="mini-card p-4 text-left" data-sticker="💿">
+                  <div class="text-3xl">💿</div>
+                  <div class="mt-2 font-bold">Love Mix CD</div>
+                  <div class="text-sm text-white/75">Click to “burn” a tracklist</div>
+                </button>
+
+                <button class="mini-card p-4 text-left" data-sticker="📟">
+                  <div class="text-3xl">📟</div>
+                  <div class="mt-2 font-bold">Pager Message</div>
+                  <div class="text-sm text-white/75">You’ve got a beep</div>
+                </button>
+
+                <button class="mini-card p-4 text-left" data-sticker="🦋">
+                  <div class="text-3xl">🦋</div>
+                  <div class="mt-2 font-bold">Butterfly Vibes</div>
+                  <div class="text-sm text-white/75">Cute mode enabled</div>
+                </button>
+
+                <button class="mini-card p-4 text-left" data-sticker="💖">
+                  <div class="text-3xl">💖</div>
+                  <div class="mt-2 font-bold">Heart Sticker</div>
+                  <div class="text-sm text-white/75">Click for a surprise</div>
+                </button>
+              </div>
+
+              <div class="mini-card p-4 sm:p-5 mt-4">
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <div class="text-xs uppercase tracking-[.18em] text-white/70">Status</div>
+                    <div class="mt-1 font-extrabold text-white">Taken (by you)</div>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-xs uppercase tracking-[.18em] text-white/70">Compatibility</div>
+                    <div class="mt-1 font-extrabold chrome" id="compat">99.9%</div>
+                  </div>
+                </div>
+
+                <div class="mt-4">
+                  <div class="flex items-center justify-between text-xs text-white/70">
+                    <span>Our Love Signal</span>
+                    <span id="signalLabel">MAX</span>
+                  </div>
+                  <div class="mt-2 h-3 rounded-full bg-white/10 border border-white/10 overflow-hidden">
+                    <div id="signalBar" class="h-full rounded-full" style="width: 92%; background: linear-gradient(90deg, rgba(255,47,179,.95), rgba(0,240,255,.9), rgba(168,255,42,.85)); box-shadow: 0 10px 30px rgba(255,47,179,.25);"></div>
+                  </div>
+                  <button id="boost" class="mt-3 btn-y2k w-full font-semibold">
+                    <span class="shine"></span>
+                    Boost Signal
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guestbook + Gallery -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-12">
+      <div class="grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 panel">
+          <div class="panel-inner p-5 sm:p-8">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h2 class="text-2xl sm:text-3xl font-black chrome">Guestbook.exe</h2>
+                <p class="mt-2 text-white/80">Leave a sweet note. It saves on this device (so it’s like… secret).</p>
+              </div>
+              <div class="hidden sm:flex flex-col items-end gap-2">
+                <span class="badge">moderated by cupid</span>
+                <button id="clearGuestbook" class="btn-y2k text-sm font-semibold">
+                  <span class="shine"></span>
+                  Clear
+                </button>
+              </div>
+            </div>
+
+            <form id="guestbookForm" class="mt-5 grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs uppercase tracking-[.18em] text-white/70">Your name</label>
+                <input id="fromName" class="input mt-2" value="Sakar" readonly style="opacity:0.7; cursor:default;" />
+              </div>
+              <div>
+                <label class="text-xs uppercase tracking-[.18em] text-white/70">Mood</label>
+                <select id="mood" class="input mt-2">
+                  <option>💗 obsessed</option>
+                  <option>✨ enchanted</option>
+                  <option>🫶 cozy</option>
+                  <option>😵‍💫 down bad</option>
+                  <option>💘 hopeless romantic</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="text-xs uppercase tracking-[.18em] text-white/70">Message</label>
+                <textarea id="message" class="input mt-2 min-h-[110px]" placeholder="Write something that would make her smile..." maxlength="280" required></textarea>
+                <div class="mt-2 flex items-center justify-between text-xs text-white/60">
+                  <span id="charCount">0 / 280</span>
+                  <button class="btn-y2k text-sm font-semibold" type="submit">
+                    <span class="shine"></span>
+                    Post to Guestbook
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <div class="mt-6">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm uppercase tracking-[.18em] text-white/70">Messages</h3>
+                <div class="sm:hidden">
+                  <button id="clearGuestbookMobile" class="btn-y2k text-sm font-semibold">
+                    <span class="shine"></span>
+                    Clear
+                  </button>
+                </div>
+              </div>
+              <div id="guestbookList" class="mt-3 space-y-3"></div>
+              <div id="guestbookEmpty" class="mt-3 mini-card p-4 text-white/80">
+                No notes yet. First post gets a digital kiss. 💋
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 panel">
+          <div class="panel-inner p-5 sm:p-8">
+            <h2 class="text-2xl sm:text-3xl font-black chrome">Sticker Wall</h2>
+            <p class="mt-2 text-white/80">Tap to pin. Drag to rearrange. Double-tap to delete.</p>
+
+            <div class="mt-5 grid grid-cols-3 gap-3">
+              <button class="mini-card p-3 text-left" data-pin="💞"><div class="text-3xl">💞</div><div class="text-xs mt-1 text-white/75">twin hearts</div></button>
+              <button class="mini-card p-3 text-left" data-pin="🎀"><div class="text-3xl">🎀</div><div class="text-xs mt-1 text-white/75">bow</div></button>
+              <button class="mini-card p-3 text-left" data-pin="⭐"><div class="text-3xl">⭐</div><div class="text-xs mt-1 text-white/75">star</div></button>
+              <button class="mini-card p-3 text-left" data-pin="🍓"><div class="text-3xl">🍓</div><div class="text-xs mt-1 text-white/75">sweet</div></button>
+              <button class="mini-card p-3 text-left" data-pin="🫧"><div class="text-3xl">🫧</div><div class="text-xs mt-1 text-white/75">bubble</div></button>
+              <button class="mini-card p-3 text-left" data-pin="💌"><div class="text-3xl">💌</div><div class="text-xs mt-1 text-white/75">love mail</div></button>
+            </div>
+
+            <div class="mt-5 mini-card p-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-xs uppercase tracking-[.18em] text-white/70">Pinned Stickers</div>
+                  <div class="text-sm text-white/80 mt-1">Saved on this device</div>
+                </div>
+                <button id="clearPins" class="btn-y2k text-sm font-semibold">
+                  <span class="shine"></span>
+                  Reset Wall
+                </button>
+              </div>
+              <div id="pinBoard" class="relative mt-4 h-[260px] sm:h-[320px] rounded-2xl border border-white/10 bg-black/20 overflow-hidden">
+                <div class="absolute inset-0 pointer-events-none" style="background:
+                  radial-gradient(500px 220px at 20% 0%, rgba(255,255,255,.10), transparent 70%),
+                  radial-gradient(500px 220px at 85% 100%, rgba(255,47,179,.18), transparent 65%);">
+                </div>
+                <div class="absolute inset-0 pointer-events-none" style="background:
+                  linear-gradient(to right, rgba(255,255,255,.08) 1px, transparent 1px),
+                  linear-gradient(to bottom, rgba(255,255,255,.08) 1px, transparent 1px);
+                  background-size: 42px 42px; opacity:.35;">
+                </div>
+              </div>
+              <div class="text-xs text-white/60 mt-3">Tip: drag stickers. double-tap = delete. ✨</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-10 pb-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="panel">
+          <div class="panel-inner p-5 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <div class="text-sm text-white/80">Made for <span id="gfNameFooter" class="font-semibold text-white">my favorite human</span>.</div>
+              <div class="text-xs text-white/60 mt-1">Tip: Share this page file with her, or host it. Works offline too.</div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="copyLink" class="btn-y2k text-sm font-semibold">
+                <span class="shine"></span>
+                Copy Cute Message
+              </button>
+              <button id="panicGlitter" class="btn-y2k text-sm font-semibold">
+                <span class="shine"></span>
+                Glitter Overload
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Secret Note Modal -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="p-5 sm:p-7">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="badge">top secret</div>
+            <h3 id="modalTitle" class="mt-3 text-2xl sm:text-3xl font-black chrome">A note for you</h3>
+            <p class="mt-2 text-white/85 leading-relaxed">
+              Hey <span id="gfNameModal" class="font-semibold text-white">babe</span> — I just wanted you to know: you’re my favorite notification, my safest place,
+              and the best part of every day. If love had a ringtone, it’d be you.
+            </p>
+          </div>
+          <button id="closeModal" class="btn-y2k text-sm font-semibold">
+            <span class="shine"></span>
+            Close
+          </button>
+        </div>
+
+        <div class="mt-5 grid sm:grid-cols-3 gap-3">
+          <button id="yesBtn" class="btn-y2k font-bold">
+            <span class="shine"></span>
+            Be My Valentine
+          </button>
+          <button id="maybeBtn" class="btn-y2k font-bold">
+            <span class="shine"></span>
+            I’m Blushing
+          </button>
+          <button id="noBtn" class="btn-y2k font-bold">
+            <span class="shine"></span>
+            (Not Allowed)
+          </button>
+        </div>
+
+        <div id="modalResult" class="mt-4 mini-card p-4 text-white/85 hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio (tiny embedded beep-style loop) -->
+  <audio id="bgAudio" loop preload="auto">
+    <source src="data:audio/wav;base64,UklGRlQAAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YVAAAAAA//////////8AAAAAAAAA/////////////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//////////8AAAAAAAAA/////////////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" type="audio/wav">
+  </audio>
+
+  <script type="module">
+    (function(){
+      const $ = (s, r=document) => r.querySelector(s);
+      const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+
+      // Personalization
+      const NAME_KEY = "y2k_valentine_name";
+      const defaultName = "my krishu";
+      const loadName = () => (localStorage.getItem(NAME_KEY) || defaultName).trim() || defaultName;
+
+      function setNameEverywhere(name){
+        $("#gfNameBadge").textContent = name;
+        $("#gfNameFooter").textContent = name;
+        $("#gfNameModal").textContent = name;
+      }
+      setNameEverywhere(loadName());
+
+      $("#setName").addEventListener("click", () => {
+      const name = "Krishu";   // permanent name
+  localStorage.setItem(NAME_KEY, name);
+  setNameEverywhere(name);
+  alert("For my " + name + " ♥");
+      });
+
+      // Est year random (fun)
+      $("#estYear").textContent = "2025";
+
+      // Countdown to Valentine's (Feb 14 local)
+      function nextValentines(){
+        const now = new Date();
+        const y = now.getFullYear();
+        const vThis = new Date(y, 1, 14, 0, 0, 0);
+        if(now <= vThis) return vThis;
+        return new Date(y+1, 1, 14, 0, 0, 0);
+      }
+      function updateCountdown(){
+        const now = new Date();
+        const target = nextValentines();
+        let ms = target - now;
+        if(ms < 0) ms = 0;
+        const d = Math.floor(ms / (1000*60*60*24));
+        const h = Math.floor((ms / (1000*60*60)) % 24);
+        const m = Math.floor((ms / (1000*60)) % 60);
+        const s = Math.floor((ms / 1000) % 60);
+        $("#countdown").textContent = `${d}d ${h}h ${m}m ${s}s`;
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Modal
+      const modal = $("#modalBackdrop");
+      const openModal = () => { modal.classList.add("show"); $("#modalResult").classList.add("hidden"); $("#modalResult").textContent=""; };
+      const closeModal = () => modal.classList.remove("show");
+      $("#openNote").addEventListener("click", openModal);
+      $("#closeModal").addEventListener("click", closeModal);
+      modal.addEventListener("click", (e)=>{ if(e.target === modal) closeModal(); });
+      window.addEventListener("keydown",(e)=>{ if(e.key === "Escape") closeModal(); });
+
+      function setModalResult(html){
+        const box = $("#modalResult");
+        box.innerHTML = html;
+        box.classList.remove("hidden");
+      }
+
+      $("#yesBtn").addEventListener("click", ()=>{
+        setModalResult(`<div class="font-extrabold chrome text-xl">YES UNLOCKED 💘</div>
+          <div class="mt-2 text-white/85">Congratulations. You just activated: <span class="font-semibold text-white">Unlimited Kisses</span>.</div>
+          <div class="mt-3 text-xs text-white/65 uppercase tracking-[.18em]">Achievement</div>
+          <div class="text-sm text-white/80">valentine_status = true</div>`);
+        burstHearts(28);
+      });
+      $("#maybeBtn").addEventListener("click", ()=>{
+        setModalResult(`<div class="font-extrabold chrome text-xl">BLUSH DETECTED ✨</div>
+          <div class="mt-2 text-white/85">That’s basically a yes. I’m saving it to my heart’s hard drive.</div>`);
+        burstHearts(14);
+      });
+      $("#noBtn").addEventListener("click", ()=>{
+        setModalResult(`<div class="font-extrabold chrome text-xl">ACCESS DENIED 🔒</div>
+          <div class="mt-2 text-white/85">Nice try. This button is for decoration only.</div>`);
+        wiggle($("#noBtn"));
+      });
+
+      function wiggle(el){
+        el.animate(
+          [
+            { transform: "translateX(0)" },
+            { transform: "translateX(-6px)" },
+            { transform: "translateX(6px)" },
+            { transform: "translateX(-4px)" },
+            { transform: "translateX(4px)" },
+            { transform: "translateX(0)" }
+          ],
+          { duration: 380, easing: "ease-out" }
+        );
+      }
+
+      // Music toggle
+      const audio = $("#bgAudio");
+      let musicOn = false;
+      const musicLabel = $("#musicLabel");
+      $("#musicBtn").addEventListener("click", async ()=>{
+        try{
+          if(!musicOn){
+            await audio.play();
+            musicOn = true;
+            musicLabel.textContent = "Pause Love Mix";
+            popToast("Now playing: love.wav");
+          }else{
+            audio.pause();
+            musicOn = false;
+            musicLabel.textContent = "Play Love Mix";
+            popToast("Paused.");
+          }
+        }catch(err){
+          popToast("Tap again to allow audio.");
+        }
+      });
+
+      // Stickers (cards)
+      const stickerMessages = {
+        "💿": ["Track 01: you", "Track 02: us", "Track 03: forever", "Bonus: kisses (remix)"],
+        "📟": ["beep: thinking of u", "beep: i miss u", "beep: come here pls", "beep: ur my fave"],
+        "🦋": ["Butterfly effect: you smile → I melt.", "Cute overload detected.", "Your vibe = my favorite color."],
+        "💖": ["You’re my whole screen saver.", "I’d click ‘Yes’ every time.", "BRB: falling for you again."]
+      };
+      $$("[data-sticker]").forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          const k = btn.getAttribute("data-sticker");
+          const msgs = stickerMessages[k] || ["love u"];
+          const msg = msgs[Math.floor(Math.random()*msgs.length)];
+          popToast(`${k} ${msg}`);
+          burstHearts(10);
+        });
+      });
+
+      // Boost signal
+      let signal = 92;
+      $("#boost").addEventListener("click", ()=>{
+        signal = Math.min(100, signal + (3 + Math.floor(Math.random()*6)));
+        $("#signalBar").style.width = signal + "%";
+        $("#signalLabel").textContent = signal >= 98 ? "MAX" : (signal >= 94 ? "HIGH" : "OK");
+        $("#compat").textContent = (99.0 + Math.random()*0.99).toFixed(2) + "%";
+        popToast("Signal boosted. Love is loud.");
+        burstHearts(8);
+      });
+
+      // Shower of hearts + glitter overload
+      $("#confettiHearts").addEventListener("click", ()=> burstHearts(34));
+      $("#panicGlitter").addEventListener("click", ()=>{
+        burstHearts(60);
+        popToast("GLITTER OVERLOAD MODE");
+      });
+
+      // Toast
+      let toastTimer;
+      function popToast(text){
+        let el = $("#toast");
+        if(!el){
+          el = document.createElement("div");
+          el.id = "toast";
+          el.className = "fixed left-1/2 -translate-x-1/2 bottom-5 z-[200] mini-card px-4 py-3 text-sm text-white/90";
+          el.style.maxWidth = "min(560px, calc(100vw - 24px))";
+          el.style.borderRadius = "16px";
+          document.body.appendChild(el);
+        }
+        el.textContent = text;
+        el.animate([{opacity:0, transform:"translate(-50%, 10px)"},{opacity:1, transform:"translate(-50%, 0px)"}],{duration:180, easing:"ease-out"});
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(()=>{
+          el.animate([{opacity:1},{opacity:0}],{duration:220, easing:"ease-in"}).onfinish = ()=> el.remove();
+        }, 1900);
+      }
+
+      // Hearts generator
+      const heartsLayer = $("#hearts-layer");
+      function spawnHeart(){
+        const heart = document.createElement("div");
+        const x = Math.random()*100;
+        const size = 14 + Math.random()*26;
+        const d = 6 + Math.random()*6;
+        const drift = (Math.random()*220 - 110).toFixed(0) + "px";
+        const glyphs = ["♥","♡","💗","💖","💞","❥","✦","✧"];
+        const g = glyphs[Math.floor(Math.random()*glyphs.length)];
+        heart.className = "heart";
+        heart.style.setProperty("--x", x + "vw");
+        heart.style.setProperty("--s", size + "px");
+        heart.style.setProperty("--d", d + "s");
+        heart.style.setProperty("--drift", drift);
+        heart.textContent = g;
+        heartsLayer.appendChild(heart);
+        setTimeout(()=> heart.remove(), (d*1000) + 200);
+      }
+      let ambientHearts = true;
+      setInterval(()=>{ if(ambientHearts && document.visibilityState === "visible") spawnHeart(); }, 900);
+
+      function burstHearts(n){
+        for(let i=0;i<n;i++){
+          setTimeout(spawnHeart, i*18);
+        }
+      }
+
+      // Cursor sparkles
+      let lastSpark = 0;
+      window.addEventListener("pointermove", (e)=>{
+        const now = performance.now();
+        if(now - lastSpark < 18) return;
+        lastSpark = now;
+
+        const sp = document.createElement("div");
+        sp.className = "sparkle";
+        sp.style.left = e.clientX + "px";
+        sp.style.top = e.clientY + "px";
+        sp.style.width = (8 + Math.random()*8) + "px";
+        sp.style.height = sp.style.width;
+        document.body.appendChild(sp);
+        setTimeout(()=> sp.remove(), 700);
+      }, {passive:true});
+
+      // Guestbook (Firebase Firestore)
+      const guestbookList = $("#guestbookList");
+      const guestbookEmpty = $("#guestbookEmpty");
+      const msgEl = $("#message");
+      const charCount = $("#charCount");
+
+      // Firebase setup
+      import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js").then(({ initializeApp }) => {
+        import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js").then(({ getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy }) => {
+
+          const firebaseConfig = {
+            apiKey: "AIzaSyArqz7qhep3VrbW_K3i2LGGC_wfqsV4xiI",
+            authDomain: "valentinr.firebaseapp.com",
+            projectId: "valentinr",
+            storageBucket: "valentinr.firebasestorage.app",
+            messagingSenderId: "667035371228",
+            appId: "1:667035371228:web:280646b62327e16a259619",
+            measurementId: "G-XFMC891QP0"
+          };
+
+          const app = initializeApp(firebaseConfig);
+          const db = getFirestore(app);
+          const gbCol = collection(db, "guestbook");
+
+          // Real-time listener — updates instantly on all devices
+          const q = query(gbCol, orderBy("ts", "desc"));
+          onSnapshot(q, (snapshot) => {
+            guestbookList.innerHTML = "";
+            guestbookEmpty.style.display = snapshot.empty ? "block" : "none";
+            snapshot.forEach(docSnap => {
+              const item = docSnap.data();
+              const id = docSnap.id;
+              const card = document.createElement("div");
+              card.className = "mini-card p-4";
+              card.innerHTML = `
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <div class="text-sm font-extrabold text-white">${escapeHtml(item.from)} <span class="text-white/70 font-semibold">${escapeHtml(item.mood)}</span></div>
+                    <div class="text-xs text-white/55 mt-1">${new Date(item.ts).toLocaleString()}</div>
+                  </div>
+                  <button class="btn-y2k text-xs font-semibold px-3 py-2" data-del="${id}">
+                    <span class="shine"></span>
+                    Delete
+                  </button>
+                </div>
+                <div class="mt-3 text-white/85 leading-relaxed whitespace-pre-wrap">${escapeHtml(item.msg)}</div>
+              `;
+              guestbookList.appendChild(card);
+            });
+
+            $$("[data-del]").forEach(btn => {
+              btn.addEventListener("click", async () => {
+                const id = btn.getAttribute("data-del");
+                await deleteDoc(doc(db, "guestbook", id));
+                popToast("Deleted.");
+              });
+            });
+          });
+
+          msgEl.addEventListener("input", () => {
+            charCount.textContent = `${msgEl.value.length} / 280`;
+          });
+
+          $("#guestbookForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const from = ($("#fromName").value.trim() || "Sakar");
+            const mood = $("#mood").value;
+            const msg = $("#message").value.trim().slice(0, 280);
+            if (!msg) return;
+            await addDoc(gbCol, { from, mood, msg, ts: Date.now() });
+            $("#message").value = "";
+            charCount.textContent = `0 / 280`;
+            popToast("Posted to Guestbook ♥");
+            burstHearts(12);
+          });
+
+          async function clearGuestbook() {
+            if (!confirm("Clear all guestbook messages?")) return;
+            const { getDocs } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
+            const snap = await getDocs(gbCol);
+            snap.forEach(async d => await deleteDoc(doc(db, "guestbook", d.id)));
+            popToast("Guestbook cleared.");
+          }
+          $("#clearGuestbook").addEventListener("click", clearGuestbook);
+          $("#clearGuestbookMobile").addEventListener("click", clearGuestbook);
+
+        });
+      });
+
+      // Sticker pinboard (draggable, saved)
+      const PINS_KEY = "y2k_valentine_pins_v1";
+      const pinBoard = $("#pinBoard");
+
+      function loadPins(){
+        try{ return JSON.parse(localStorage.getItem(PINS_KEY) || "[]"); }
+        catch{ return []; }
+      }
+      function savePins(pins){
+        localStorage.setItem(PINS_KEY, JSON.stringify(pins.slice(0, 40)));
+      }
+
+      function addPin(emoji){
+        const rect = pinBoard.getBoundingClientRect();
+        const pins = loadPins();
+        pins.push({
+          id: cryptoId(),
+          e: emoji,
+          x: Math.round((rect.width * (0.18 + Math.random()*0.64))),
+          y: Math.round((rect.height * (0.18 + Math.random()*0.62)))
+        });
+        savePins(pins);
+        renderPins();
+      }
+
+      function renderPins(){
+        const pins = loadPins();
+        // remove existing pin elements
+        Array.from(pinBoard.querySelectorAll(".pin")).forEach(n => n.remove());
+
+        pins.forEach(p=>{
+          const el = document.createElement("div");
+          el.className = "pin absolute select-none";
+          el.setAttribute("data-id", p.id);
+          el.setAttribute("role", "button");
+          el.setAttribute("aria-label", "Pinned sticker");
+          el.style.left = p.x + "px";
+          el.style.top = p.y + "px";
+          el.style.transform = "translate(-50%, -50%)";
+          el.style.fontSize = "34px";
+          el.style.filter = "drop-shadow(0 16px 18px rgba(0,0,0,.35))";
+          el.style.cursor = "grab";
+          el.style.touchAction = "none";
+
+          // tiny glass backing
+          const back = document.createElement("div");
+          back.style.position = "absolute";
+          back.style.inset = "-10px -10px";
+          back.style.borderRadius = "16px";
+          back.style.background = "linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.04))";
+          back.style.border = "1px solid rgba(255,255,255,.12)";
+          back.style.boxShadow = "0 18px 55px rgba(0,0,0,.35)";
+          back.style.backdropFilter = "blur(10px)";
+          back.style.zIndex = "0";
+
+          const front = document.createElement("div");
+          front.textContent = p.e;
+          front.style.position = "relative";
+          front.style.zIndex = "1";
+
+          el.appendChild(back);
+          el.appendChild(front);
+          pinBoard.appendChild(el);
+
+          let dragging = false, startX=0, startY=0, baseX=0, baseY=0;
+          const onDown = (ev)=>{
+            dragging = true;
+            el.style.cursor = "grabbing";
+            el.style.zIndex = "20";
+            const pt = getPoint(ev);
+            startX = pt.x; startY = pt.y;
+            baseX = p.x; baseY = p.y;
+            el.setPointerCapture?.(ev.pointerId);
+          };
+          const onMove = (ev)=>{
+            if(!dragging) return;
+            const pt = getPoint(ev);
+            const dx = pt.x - startX;
+            const dy = pt.y - startY;
+            const rect = pinBoard.getBoundingClientRect();
+            p.x = clamp(baseX + dx, 24, rect.width - 24);
+            p.y = clamp(baseY + dy, 24, rect.height - 24);
+            el.style.left = p.x + "px";
+            el.style.top = p.y + "px";
+          };
+          const onUp = ()=>{
+            if(!dragging) return;
+            dragging = false;
+            el.style.cursor = "grab";
+            el.style.zIndex = "1";
+            const pinsNow = loadPins();
+            const idx = pinsNow.findIndex(x=>x.id===p.id);
+            if(idx >= 0){ pinsNow[idx].x = p.x; pinsNow[idx].y = p.y; savePins(pinsNow); }
+          };
+
+          el.addEventListener("pointerdown", onDown);
+          el.addEventListener("pointermove", onMove);
+          el.addEventListener("pointerup", onUp);
+          el.addEventListener("pointercancel", onUp);
+
+          let lastTap = 0;
+          el.addEventListener("click", ()=>{
+            const t = Date.now();
+            if(t - lastTap < 350){
+              // delete
+              const pinsNow = loadPins().filter(x=>x.id !== p.id);
+              savePins(pinsNow);
+              renderPins();
+              popToast("Sticker removed.");
+            }
+            lastTap = t;
+          });
+        });
+      }
+
+      $$("[data-pin]").forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          const e = btn.getAttribute("data-pin");
+          addPin(e);
+          popToast(`Pinned ${e}`);
+          burstHearts(6);
+        });
+      });
+
+      $("#clearPins").addEventListener("click", ()=>{
+        if(!confirm("Reset the sticker wall on this device?")) return;
+        localStorage.removeItem(PINS_KEY);
+        renderPins();
+        popToast("Sticker wall reset.");
+      });
+
+      renderPins();
+
+      // Copy cute message
+      $("#copyLink").addEventListener("click", async ()=>{
+        const name = loadName();
+        const text = `Hey ${name} ♥ I made you a tiny Y2K Valentine website because you’re my favorite. Open the Secret Note when you’re ready.`;
+        try{
+          await navigator.clipboard.writeText(text);
+          popToast("Copied a cute message.");
+        }catch{
+          popToast("Couldn’t copy (clipboard blocked).");
+        }
+      });
+
+      // Helpers
+      function clamp(n, a, b){ return Math.max(a, Math.min(b, n)); }
+      function getPoint(ev){
+        if(ev.touches && ev.touches[0]) return {x: ev.touches[0].clientX, y: ev.touches[0].clientY};
+        return {x: ev.clientX, y: ev.clientY};
+      }
+      function cryptoId(){
+        if(window.crypto && crypto.getRandomValues){
+          const arr = new Uint32Array(2);
+          crypto.getRandomValues(arr);
+          return arr[0].toString(16) + arr[1].toString(16);
+        }
+        return String(Math.random()).slice(2) + Date.now();
+      }
+      function escapeHtml(str){
+        return String(str)
+          .replaceAll("&","&amp;")
+          .replaceAll("<","&lt;")
+          .replaceAll(">","&gt;")
+          .replaceAll('"',"&quot;")
+          .replaceAll("'","&#039;");
+      }
+
+      // Subtle first-run welcome
+      setTimeout(()=>{
+        popToast("Tip: click stickers, drag pins, open the secret note ♥");
+      }, 700);
+    })();
+  </script>
+</body>
+</html>
